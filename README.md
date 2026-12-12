@@ -32,11 +32,24 @@ pip install -r requirements.txt
 ```
 
 ### 3) Cấu hình database (MySQL)
-Sửa `config.py` cho đúng thông tin MySQL của bạn (user/pass/host/db), ví dụ:
-- `MYSQL_USERNAME`
-- `MYSQL_PASSWORD`
-- `MYSQL_HOST`
-- `MYSQL_DB`
+
+Không cần sửa code — mọi thông tin kết nối đọc từ biến môi trường:
+
+```bash
+cp .env.example .env
+```
+
+```dotenv
+MYSQL_USERNAME=root
+MYSQL_PASSWORD=your-mysql-password
+MYSQL_HOST=localhost
+MYSQL_DB=anti_database
+SECRET_KEY=change-me-to-a-long-random-string
+JWT_SECRET_KEY=change-me-too        # để trống sẽ dùng SECRET_KEY
+```
+
+Các biến khác: `FLASK_DEBUG`, `SERVER`, `PORT`, `JWT_ACCESS_TOKEN_EXPIRES`.
+Nếu cài `python-dotenv`, file `.env` sẽ được nạp tự động; nếu không, hãy export biến môi trường trước khi chạy.
 
 Tạo database tương ứng trong MySQL (ví dụ `anti_database`).
 
